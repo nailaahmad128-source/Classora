@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 abstract final class ClassoraColors {
   static const Color primary = Color(0xFF176B63);
