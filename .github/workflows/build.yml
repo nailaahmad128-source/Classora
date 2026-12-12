@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: classora-${{ github.ref }}
@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
+      - name: Apply automatic Dart fixes
+        run: dart fix --apply
+
       - name: Format Dart source
         run: dart format lib test
 
@@ -53,6 +56,17 @@ jobs:
 
       - name: Build Web
         run: flutter build web --release
+
+      - name: Commit automatic Dart fixes
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          if ! git diff --quiet -- lib test; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add lib test
+            git commit -m "chore: apply Dart fixes [skip ci]"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
