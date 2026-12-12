@@ -1,52 +1,93 @@
-# Classora
+# Classora — Professional Foundation v1.0
 
-**Connect. Teach. Learn. Anywhere.**
+A clean, responsive Flutter foundation for a global learning and communication product.
 
-Classora is an early-stage cross-platform classroom foundation for mobile and web. The current source includes:
+## Included
 
-- Flutter Android and Web application shell.
-- Supabase phone OTP sign-in integration (requires a configured Supabase project and SMS provider).
-- Initial classroom, profile, chat placeholder, and local whiteboard UI.
-- PDF file selection (the current screen does not yet render PDF pages or upload files).
-- Initial Supabase schema and row-level security policies for profiles, classes, memberships, messages, documents, and board events.
-- GitHub Actions workflow for analysis, tests, Android APK/AAB, and Web builds.
+- Responsive mobile, tablet and desktop application shell.
+- WhatsApp-inspired simplicity with Classora's own teal identity.
+- Light and dark Material 3 themes.
+- Home, Messages, Classroom, Library and Profile starter screens.
+- Feature-first project organization.
+- Separation of UI from future data/repository layers.
+- Demo content that does not require Supabase or API credentials.
+- Widget tests and GitHub Actions checks.
+- Android APK, Android App Bundle and Web build jobs.
+
+## Important scope note
+
+This is a **working UI and architecture foundation**, not a finished WhatsApp/Zoom replacement.
+Phone OTP, production chat delivery, video calls, Quran page assets, collaborative PDF annotation,
+cloud synchronization, translation APIs and production security require backend configuration
+and separate implementation phases. No fake live-service functionality is claimed.
 
 ## Requirements
 
-- Flutter stable 3.47 or newer (the code uses the standalone `material_ui` package).
-- Dart version supported by the selected Flutter stable release.
-- A Supabase project for real phone authentication and database features.
+- Flutter stable (Dart 3.6 or newer)
+- Git
+- Android Studio or another Flutter-capable IDE for local Android development
 
-## Local setup
+## First run
 
 ```bash
+flutter create --platforms=android,ios,web --project-name classora .
 flutter pub get
 flutter analyze
 flutter test
 flutter run
 ```
 
-## Supabase setup
+The `flutter create` command generates platform runner folders for the current Flutter SDK.
+Review generated platform files before committing them.
 
-1. Create a Supabase project.
-2. Apply `supabase/migrations/001_initial_schema.sql` in the SQL Editor.
-3. Enable Phone authentication and configure an SMS provider in Supabase Auth.
-4. Configure the app with the project URL and **publishable key**. Never put a Supabase service-role key in a client app.
+## GitHub Actions
 
-For local runs, pass build-time values:
+The workflow at `.github/workflows/build.yml` generates Android and Web platform folders,
+installs dependencies, runs formatting checks, analysis and tests, then builds APK, AAB and Web.
 
-```bash
-flutter run \
-  --dart-define=SUPABASE_URL=https://YOUR_PROJECT.supabase.co \
-  --dart-define=SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
+Add no secrets for the demo foundation. When Supabase or another provider is integrated later,
+store credentials in GitHub Actions Secrets and never commit service-role keys.
+
+## Architecture
+
+```text
+lib/
+  app/
+    classora_app.dart
+  core/
+    navigation/
+    theme/
+    widgets/
+  features/
+    home/presentation/
+    messages/presentation/
+    classroom/presentation/
+    library/presentation/
+    profile/presentation/
+  main.dart
+test/
+  widget_test.dart
 ```
 
-For GitHub Actions, add the values as repository secrets and pass them as `--dart-define` only when a build actually needs a configured backend. The current CI intentionally builds in demo mode so secrets are not required to validate the UI foundation.
+Each feature should grow into its own presentation, domain (when needed), and data layers.
+Use repositories as the source of truth for remote/local data. Keep widgets focused on rendering.
 
-## Important implementation status
+## Engineering rules
 
-This repository is a foundation, not a production-ready calling/teaching platform yet. The following still require implementation and integration: real-time chat, WebRTC calls, group call infrastructure, PDF rendering and cloud upload, synchronized multi-user whiteboard, verified Quran/Qaida content, AI translation, and academy billing/management. The local whiteboard currently draws only in the current device session.
+1. Do not put backend calls directly inside build methods.
+2. Keep API credentials out of the client app.
+3. Add unit tests for repositories and view models.
+4. Add widget tests for important user journeys.
+5. Profile performance in release/profile mode on real devices.
+6. Do not make CI auto-edit and push source code. CI should validate changes and report failures.
+7. Integrate one feature at a time; do not replace working modules without an audit.
 
-## Build pipeline
+## Brand tokens
 
-GitHub Actions runs `flutter analyze`, `flutter test`, Android APK, Android App Bundle, and Web builds. It generates the Android and Web platform folders on the runner because this source archive keeps generated platform scaffolding out of the repository.
+- Primary teal: `#176B63`
+- Accent teal: `#2B8C7D`
+- Warm highlight: `#D7A84B`
+- Light surface: `#F5F7F6`
+- Main text: `#202B2A`
+
+The theme is centralized in `lib/core/theme/classora_theme.dart`.
