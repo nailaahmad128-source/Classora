@@ -5,7 +5,9 @@ import '../features/auth/login_screen.dart';
 import 'app_shell.dart';
 
 class ClassoraApp extends StatelessWidget {
-  const ClassoraApp({super.key});
+  const ClassoraApp({super.key, this.supabaseConfigured = false});
+
+  final bool supabaseConfigured;
 
   @override
   Widget build(BuildContext context) {
@@ -17,35 +19,27 @@ class ClassoraApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF3157D5)),
         scaffoldBackgroundColor: const Color(0xFFF7F8FC),
         appBarTheme: const AppBarTheme(centerTitle: false, elevation: 0),
-        cardTheme: CardThemeData(
-          color: Colors.white,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(18),
-          ),
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-        ),
       ),
-      home: const AppGate(),
+      home: AppGate(supabaseConfigured: supabaseConfigured),
     );
   }
 }
 
 class AppGate extends StatelessWidget {
-  const AppGate({super.key});
+  const AppGate({super.key, required this.supabaseConfigured});
+
+  final bool supabaseConfigured;
 
   @override
   Widget build(BuildContext context) {
-    // Demo mode is deliberately available until backend credentials are added.
-    if (!Supabase.instance.isInitialized) {
+    // Demo mode never accesses Supabase.
+    if (!supabaseConfigured) {
       return const AppShell();
     }
 
+    // This line is reached only after successful initialization.
     final client = Supabase.instance.client;
+
     return StreamBuilder<AuthState>(
       stream: client.auth.onAuthStateChange,
       builder: (context, snapshot) {
@@ -55,9 +49,12 @@ class AppGate extends StatelessWidget {
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        return client.auth.currentSession == null
-            ? const LoginScreen()
-            : const AppShell();
+
+        if (client.auth.currentSession == null) {
+          return const LoginScreen(backendConfigured: true);
+        }
+
+        return const AppShell(supabaseConfigured: true);
       },
     );
   }

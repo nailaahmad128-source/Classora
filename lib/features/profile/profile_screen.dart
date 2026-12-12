@@ -2,12 +2,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, this.backendConfigured = false});
+
+  final bool backendConfigured;
 
   @override
   Widget build(BuildContext context) {
-    final configured = Supabase.instance.isInitialized;
-    final user = configured ? Supabase.instance.client.auth.currentUser : null;
+    final user = backendConfigured
+        ? Supabase.instance.client.auth.currentUser
+        : null;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: ListView(
@@ -43,7 +47,7 @@ class ProfileScreen extends StatelessWidget {
               subtitle: Text('Account, blocking and permissions'),
             ),
           ),
-          if (configured)
+          if (backendConfigured)
             Padding(
               padding: const EdgeInsets.only(top: 16),
               child: OutlinedButton.icon(
@@ -52,6 +56,16 @@ class ProfileScreen extends StatelessWidget {
                 },
                 icon: const Icon(Icons.logout),
                 label: const Text('Sign out'),
+              ),
+            ),
+          if (!backendConfigured)
+            const Card(
+              child: ListTile(
+                leading: Icon(Icons.info_outline),
+                title: Text('Demo mode'),
+                subtitle: Text(
+                  'Connect your account to enable online services.',
+                ),
               ),
             ),
         ],

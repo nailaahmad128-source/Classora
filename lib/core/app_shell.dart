@@ -6,7 +6,9 @@ import '../features/classroom/classroom_screen.dart';
 import '../features/profile/profile_screen.dart';
 
 class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+  const AppShell({super.key, this.supabaseConfigured = false});
+
+  final bool supabaseConfigured;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -14,11 +16,11 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int index = 0;
-  final pages = const [
+  final pages = [
     HomeScreen(),
     ChatScreen(),
     ClassroomScreen(),
-    ProfileScreen(),
+    ProfileScreen(backendConfigured: widget.supabaseConfigured),
   ];
   final labels = const ['Home', 'Messages', 'Classroom', 'Profile'];
   final icons = const [
