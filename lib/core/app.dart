@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+
 import '../features/auth/login_screen.dart';
 import 'app_shell.dart';
 
@@ -19,7 +20,9 @@ class ClassoraApp extends StatelessWidget {
         cardTheme: CardThemeData(
           color: Colors.white,
           elevation: 0,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
         ),
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
@@ -38,7 +41,9 @@ class AppGate extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Demo mode is deliberately available until backend credentials are added.
-    if (!Supabase.instance.isInitialized) return const AppShell();
+    if (!Supabase.instance.isInitialized) {
+      return const AppShell();
+    }
 
     final client = Supabase.instance.client;
     return StreamBuilder<AuthState>(
@@ -46,7 +51,9 @@ class AppGate extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting &&
             client.auth.currentSession == null) {
-          return const Scaffold(body: Center(child: CircularProgressIndicator()));
+          return const Scaffold(
+            body: Center(child: CircularProgressIndicator()),
+          );
         }
         return client.auth.currentSession == null
             ? const LoginScreen()
