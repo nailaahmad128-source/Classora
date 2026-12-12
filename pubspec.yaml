@@ -4,14 +4,14 @@ publish_to: 'none'
 version: 0.1.0+1
 
 environment:
-  sdk: '>=3.3.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
 
 dependencies:
-  material_ui: ^1.0.0
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
-  supabase_flutter: ^2.8.0
+  supabase_flutter: ^2.18.5
+  material_ui: ^1.13.0
   file_picker: ^8.1.7
 
 dev_dependencies:

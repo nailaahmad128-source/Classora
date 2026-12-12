@@ -24,7 +24,7 @@ class _LoginScreenState extends State<LoginScreen> {
   Future<void> sendCode() async {
     if (!configured) {
       setState(() => message =
-          'Demo mode: configure Supabase URL, public anon key and an SMS provider to enable phone login.');
+          'Demo mode: configure Supabase URL, publishable key and an SMS provider to enable phone login.');
       return;
     }
     if (!validPhone) {
