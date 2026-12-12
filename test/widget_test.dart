@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('Classora opens the home screen in demo mode', (tester) async {
-    await tester.view.setPhysicalSize(const Size(430, 900));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(430, 900));
+    tester.view.devicePixelRatio = 1);
 
     await tester.pumpWidget(const ClassoraApp());
     await tester.pumpAndSettle();
@@ -14,13 +14,13 @@ void main() {
     expect(find.text('Learn. Connect. Grow.'), findsOneWidget);
     expect(find.text('Quick access'), findsOneWidget);
 
-    await tester.view.resetPhysicalSize();
-    await tester.view.resetDevicePixelRatio();
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
   });
 
   testWidgets('bottom navigation opens the messages screen', (tester) async {
-    await tester.view.setPhysicalSize(const Size(430, 900));
-    await tester.view.setDevicePixelRatio(1);
+    tester.view.physicalSize = const Size(430, 900));
+    tester.view.devicePixelRatio = 1);
 
     await tester.pumpWidget(const ClassoraApp());
     await tester.pumpAndSettle();
@@ -30,7 +30,7 @@ void main() {
 
     expect(find.text('Ayesha Khan'), findsOneWidget);
 
-    await tester.view.resetPhysicalSize();
-    await tester.view.resetDevicePixelRatio();
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
   });
 }
