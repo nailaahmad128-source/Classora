@@ -180,3 +180,36 @@ Clients should reconnect with exponential backoff and reload messages using
 the REST message history endpoint after reconnecting.
 
 This stage does not implement push notifications, media upload, or end-to-end encryption.
+
+
+## Notifications API
+
+All routes require a JWT Bearer token.
+
+- `GET /notifications?limit=30` — list notifications and unread count.
+- `GET /notifications/unread-count` — get unread count.
+- `PATCH /notifications/:notificationId/read` — mark one as read.
+- `POST /notifications/read-all` — mark all as read.
+- `DELETE /notifications/:notificationId` — delete one notification.
+- `POST /notifications/devices` — register a device push token.
+- `DELETE /notifications/devices` — unregister a device token.
+
+Register device JSON:
+```json
+{ "platform": "android", "pushToken": "FCM_DEVICE_TOKEN" }
+```
+
+Delete device JSON:
+```json
+{ "pushToken": "FCM_DEVICE_TOKEN" }
+```
+
+The internal notification service is available from
+`src/notifications/service.ts` through `createNotification()` and
+`createNotifications()`.
+
+This stage stores notifications and device tokens. It does not yet send
+Firebase Cloud Messaging push notifications. Firebase project credentials
+and the FCM sending service must be configured in a later stage.
+
+Apply database migration 005 with `npm run migrate` after configuring DATABASE_URL.
