@@ -46,7 +46,9 @@ class _LoginScreenState extends State<LoginScreen> {
         role: _role,
         displayName: _name.text.trim(),
       );
-      if (!mounted) return;
+      if (!mounted) {
+      return;
+    }
       setState(() => _otpStep = true);
     } catch (e) {
       if (mounted) setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
@@ -74,7 +76,9 @@ class _LoginScreenState extends State<LoginScreen> {
         role: _role,
         displayName: _name.text.trim(),
       );
-      if (mounted) widget.onAuthenticated();
+      if (mounted) {
+      widget.onAuthenticated();
+    }
     } catch (e) {
       if (mounted) setState(() => _error = e.toString().replaceFirst('Exception: ', ''));
     } finally {
@@ -139,7 +143,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const Text('Account type'),
                     const SizedBox(height: 8),
                     DropdownButtonFormField<String>(
-                      value: _role,
+                      initialValue: _role,
                       decoration: const InputDecoration(
                         border: OutlineInputBorder(),
                       ),
