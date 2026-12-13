@@ -18,7 +18,11 @@ class HomeScreen extends StatelessWidget {
                 color: Theme.of(context).colorScheme.primary,
                 borderRadius: BorderRadius.circular(11),
               ),
-              child: const Icon(Icons.school_rounded, color: Colors.white, size: 21),
+              child: const Icon(
+                Icons.school_rounded,
+                color: Colors.white,
+                size: 21,
+              ),
             ),
             const SizedBox(width: 10),
             const Text(
@@ -42,16 +46,15 @@ class HomeScreen extends StatelessWidget {
           children: [
             Text(
               'Learn. Connect. Grow.',
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                    fontWeight: FontWeight.w800,
-                  ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 6),
             Text(
               'Your learning space, all in one place.',
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  ),
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
             const SizedBox(height: 22),
             const _WelcomeCard(),
@@ -134,11 +137,7 @@ class _WelcomeCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          const Icon(
-            Icons.auto_stories_rounded,
-            color: Colors.white,
-            size: 64,
-          ),
+          const Icon(Icons.auto_stories_rounded, color: Colors.white, size: 64),
         ],
       ),
     );
@@ -168,7 +167,7 @@ class _QuickAccessGrid extends StatelessWidget {
             crossAxisCount: columns,
             crossAxisSpacing: 10,
             mainAxisSpacing: 10,
-            childAspectRatio: 1.65,
+            childAspectRatio: 1.2,
           ),
           itemBuilder: (context, index) {
             final item = items[index];
@@ -177,13 +176,17 @@ class _QuickAccessGrid extends StatelessWidget {
                 borderRadius: BorderRadius.circular(18),
                 onTap: () {},
                 child: Padding(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(10),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(item.$1, color: Theme.of(context).colorScheme.primary),
-                      const SizedBox(height: 8),
+                      Icon(
+                        item.$1,
+                        size: 22,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(height: 5),
                       Text(
                         item.$2,
                         style: const TextStyle(fontWeight: FontWeight.w600),
@@ -218,7 +221,10 @@ class _FeatureTile extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: CircleAvatar(
           backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-          child: Icon(icon, color: Theme.of(context).colorScheme.onSecondaryContainer),
+          child: Icon(
+            icon,
+            color: Theme.of(context).colorScheme.onSecondaryContainer,
+          ),
         ),
         title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
         subtitle: Text(subtitle),
