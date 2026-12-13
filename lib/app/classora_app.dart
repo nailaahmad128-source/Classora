@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/theme/classora_theme.dart';
-import '../features/home/presentation/app_shell.dart';
+import '../features/auth/presentation/auth_gate.dart';
 
 class ClassoraApp extends StatelessWidget {
   const ClassoraApp({super.key});
@@ -14,7 +14,7 @@ class ClassoraApp extends StatelessWidget {
       theme: ClassoraTheme.light(),
       darkTheme: ClassoraTheme.dark(),
       themeMode: ThemeMode.system,
-      home: const AppShell(),
+      home: const AuthGate(),
     );
   }
 }
