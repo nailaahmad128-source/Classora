@@ -1,5 +1,6 @@
 import Fastify from 'fastify';
 import classroomRoutes from './classrooms/routes';
+import learningRoutes from './learning/routes';
 import jwt from '@fastify/jwt';
 import {
   createHmac,
@@ -16,6 +17,7 @@ app.register(jwt, {
 });
 
 app.register(classroomRoutes);
+app.register(learningRoutes);
 
 app.get('/', async () => ({
   name: 'Classora API',

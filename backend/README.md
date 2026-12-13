@@ -95,3 +95,41 @@ Add student JSON:
 ```
 
 Run database migrations with `npm run migrate` after configuring DATABASE_URL.
+
+
+## Lessons, Attendance and Assignments API
+
+All endpoints require a JWT Bearer token.
+
+- `POST /classrooms/:classroomId/lessons` — teacher creates a lesson.
+- `GET /classrooms/:classroomId/lessons` — classroom members list lessons.
+- `POST /classrooms/:classroomId/attendance` — teacher marks or updates attendance.
+- `GET /classrooms/:classroomId/attendance` — teacher views class attendance; students view their own.
+- `POST /classrooms/:classroomId/assignments` — teacher creates an assignment.
+- `GET /classrooms/:classroomId/assignments` — classroom members list assignments.
+- `POST /assignments/:assignmentId/submissions` — student submits or updates work.
+- `GET /assignments/:assignmentId/submissions` — owning teacher views submissions.
+
+Attendance status values: `present`, `absent`, `late`, `excused`.
+
+Create lesson JSON:
+```json
+{ "title": "Lesson 1", "content": "Lesson notes", "resourceUrl": null }
+```
+
+Mark attendance JSON:
+```json
+{ "studentId": "student-user-uuid", "date": "2026-12-13", "status": "present" }
+```
+
+Create assignment JSON:
+```json
+{ "title": "Homework 1", "instructions": "Complete the exercise", "dueAt": "2026-12-20T18:00:00Z" }
+```
+
+Submit assignment JSON:
+```json
+{ "content": "My completed work", "attachmentUrl": null }
+```
+
+Apply the database migration with `npm run migrate` after configuring DATABASE_URL.
