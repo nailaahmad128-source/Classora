@@ -1,88 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
-class LibraryScreen extends StatelessWidget {
+class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key});
-
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Library', style: TextStyle(fontWeight: FontWeight.w800)),
-        actions: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.search_rounded)),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            'Your learning materials',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 8),
-          const Text('Keep your study resources together.'),
-          const SizedBox(height: 20),
-          const _LibraryItem(
-            icon: Icons.menu_book_rounded,
-            title: 'Quran & Qaida',
-            subtitle: 'Quran and Noorani Qaida resources',
-          ),
-          const SizedBox(height: 10),
-          const _LibraryItem(
-            icon: Icons.picture_as_pdf_rounded,
-            title: 'PDF documents',
-            subtitle: 'Open and study your PDF files',
-          ),
-          const SizedBox(height: 10),
-          const _LibraryItem(
-            icon: Icons.folder_copy_outlined,
-            title: 'Shared materials',
-            subtitle: 'Documents shared by your teachers',
-          ),
-          const SizedBox(height: 22),
-          OutlinedButton.icon(
-            onPressed: () {},
-            icon: const Icon(Icons.upload_file_rounded),
-            label: const Text('Add a document'),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            'Document reading and annotation engines are planned integrations; this screen is currently a UI foundation.',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-          ),
-        ],
-      ),
-    );
-  }
+  State<LibraryScreen> createState() => _LibraryScreenState();
 }
-
-class _LibraryItem extends StatelessWidget {
-  const _LibraryItem({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-
+class _LibraryScreenState extends State<LibraryScreen> {
+  final List<String> _documents = ['Quran & Qaida resources', 'Study notes'];
+  Future<void> _addDocument() async {
+    final c = TextEditingController();
+    final name = await showDialog<String>(context: context, builder: (context) => AlertDialog(title: const Text('Add library item'), content: TextField(controller: c, autofocus: true, decoration: const InputDecoration(labelText: 'Document or resource name')), actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')), FilledButton(onPressed: () => Navigator.pop(context, c.text.trim()), child: const Text('Add'))]));
+    c.dispose(); if (name != null && name.isNotEmpty && mounted) setState(() => _documents.insert(0, name));
+  }
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(14),
-        leading: CircleAvatar(
-          radius: 24,
-          child: Icon(icon),
-        ),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () {},
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('Library', style: TextStyle(fontWeight: FontWeight.w800)), actions: [IconButton(tooltip: 'Search', onPressed: () => showSearch(context: context, delegate: _LibrarySearch(_documents)), icon: const Icon(Icons.search_rounded))]), body: ListView(padding: const EdgeInsets.all(20), children: [Text('Your learning materials', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)), const SizedBox(height: 8), const Text('Keep your study resources together.'), const SizedBox(height: 20), ..._documents.map((name) => Card(child: ListTile(contentPadding: const EdgeInsets.all(14), leading: const CircleAvatar(child: Icon(Icons.description_outlined)), title: Text(name, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: const Text('Personal library item'), trailing: PopupMenuButton<String>(onSelected: (value) { if (value == 'delete') setState(() => _documents.remove(name)); }, itemBuilder: (_) => const [PopupMenuItem(value: 'delete', child: Text('Delete'))]), onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => _DocumentDetail(name: name)))))), const SizedBox(height: 22), OutlinedButton.icon(onPressed: _addDocument, icon: const Icon(Icons.add), label: const Text('Add a document')), const SizedBox(height: 12), Text('Items added here are stored locally in this demo session. File upload and cloud sync will be connected with backend storage.', style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant))]));
 }
+class _LibrarySearch extends SearchDelegate<String> { _LibrarySearch(this.items); final List<String> items; @override List<Widget>? buildActions(BuildContext context) => [IconButton(onPressed: () => query = '', icon: const Icon(Icons.clear))]; @override Widget? buildLeading(BuildContext context) => IconButton(onPressed: () => close(context, ''), icon: const Icon(Icons.arrow_back)); @override Widget buildResults(BuildContext context) => _results(); @override Widget buildSuggestions(BuildContext context) => _results(); Widget _results() { final matches = items.where((e) => e.toLowerCase().contains(query.toLowerCase())).toList(); return ListView(children: matches.map((e) => ListTile(title: Text(e), leading: const Icon(Icons.description_outlined))).toList()); } }
+class _DocumentDetail extends StatelessWidget { const _DocumentDetail({required this.name}); final String name; @override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: Text(name)), body: const Center(child: Padding(padding: EdgeInsets.all(24), child: Text('This resource is listed in your local library. PDF/file viewing will be enabled when document storage and viewer are integrated.', textAlign: TextAlign.center)))); }

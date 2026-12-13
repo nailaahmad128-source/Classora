@@ -1,76 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import '../../common/presentation/feature_detail_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
-
+  void _open(BuildContext context, String title, String description, IconData icon) => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => FeatureDetailScreen(title: title, description: description, icon: icon)));
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Profile', style: TextStyle(fontWeight: FontWeight.w800)),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          const SizedBox(height: 8),
-          const Center(
-            child: CircleAvatar(
-              radius: 42,
-              child: Icon(Icons.person_rounded, size: 42),
-            ),
-          ),
-          const SizedBox(height: 12),
-          const Center(
-            child: Text(
-              'Classora member',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
-            ),
-          ),
-          const SizedBox(height: 5),
-          Center(
-            child: Text(
-              'Demo profile · Account setup coming soon',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ),
-          const SizedBox(height: 24),
-          const _ProfileOption(icon: Icons.badge_outlined, title: 'Account type', subtitle: 'Teacher / Student / Academy'),
-          const SizedBox(height: 10),
-          const _ProfileOption(icon: Icons.language_rounded, title: 'Language', subtitle: 'Choose your preferred language'),
-          const SizedBox(height: 10),
-          const _ProfileOption(icon: Icons.notifications_outlined, title: 'Notifications', subtitle: 'Manage alerts and reminders'),
-          const SizedBox(height: 10),
-          const _ProfileOption(icon: Icons.security_outlined, title: 'Privacy & safety', subtitle: 'Account, blocking and permissions'),
-          const SizedBox(height: 10),
-          const _ProfileOption(icon: Icons.help_outline_rounded, title: 'Help & support', subtitle: 'Get help using Classora'),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('Profile', style: TextStyle(fontWeight: FontWeight.w800))), body: ListView(padding: const EdgeInsets.all(20), children: [const SizedBox(height: 8), const Center(child: CircleAvatar(radius: 42, child: Icon(Icons.person_rounded, size: 42))), const SizedBox(height: 12), const Center(child: Text('Classora member', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800))), const SizedBox(height: 5), Center(child: Text('Demo profile · Local preview', style: Theme.of(context).textTheme.bodySmall)), const SizedBox(height: 24), _ProfileOption(icon: Icons.badge_outlined, title: 'Account type', subtitle: 'Teacher / Student / Academy', onTap: () => _open(context, 'Account type', 'Choose the account role when authentication is connected.', Icons.badge_outlined)), const SizedBox(height: 10), _ProfileOption(icon: Icons.language_rounded, title: 'Language', subtitle: 'Choose your preferred language', onTap: () => _open(context, 'Language', 'Language preferences will be saved with your account.', Icons.language_rounded)), const SizedBox(height: 10), _ProfileOption(icon: Icons.notifications_outlined, title: 'Notifications', subtitle: 'Manage alerts and reminders', onTap: () => _open(context, 'Notifications', 'Notification preferences and alerts.', Icons.notifications_outlined)), const SizedBox(height: 10), _ProfileOption(icon: Icons.security_outlined, title: 'Privacy & safety', subtitle: 'Account, blocking and permissions', onTap: () => _open(context, 'Privacy & safety', 'Privacy settings and account controls.', Icons.security_outlined)), const SizedBox(height: 10), _ProfileOption(icon: Icons.help_outline_rounded, title: 'Help & support', subtitle: 'Get help using Classora', onTap: () => _open(context, 'Help & support', 'Contact support and find help for Classora.', Icons.help_outline_rounded)), const SizedBox(height: 10), _ProfileOption(icon: Icons.info_outline, title: 'About Classora', subtitle: 'Version and application information', onTap: () => showAboutDialog(context: context, applicationName: 'Classora', applicationVersion: '1.0.0', applicationLegalese: 'Learn. Connect. Grow.'))]));
 }
-
-class _ProfileOption extends StatelessWidget {
-  const _ProfileOption({
-    required this.icon,
-    required this.title,
-    required this.subtitle,
-  });
-
-  final IconData icon;
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7),
-        leading: Icon(icon, color: Theme.of(context).colorScheme.primary),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Text(subtitle),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () {},
-      ),
-    );
-  }
-}
+class _ProfileOption extends StatelessWidget { const _ProfileOption({required this.icon, required this.title, required this.subtitle, required this.onTap}); final IconData icon; final String title; final String subtitle; final VoidCallback onTap; @override Widget build(BuildContext context) => Card(child: ListTile(contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 7), leading: Icon(icon, color: Theme.of(context).colorScheme.primary), title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: Text(subtitle), trailing: const Icon(Icons.chevron_right_rounded), onTap: onTap)); }

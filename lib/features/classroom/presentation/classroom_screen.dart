@@ -1,92 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
-class ClassroomScreen extends StatelessWidget {
+class ClassroomScreen extends StatefulWidget {
   const ClassroomScreen({super.key});
-
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Classroom', style: TextStyle(fontWeight: FontWeight.w800)),
-        actions: [
-          IconButton(onPressed: () {}, icon: const Icon(Icons.calendar_month_outlined)),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(20),
-        children: [
-          Text(
-            'Learn together, from anywhere.',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            'Your online learning rooms will appear here.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-          ),
-          const SizedBox(height: 20),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(Icons.video_call_rounded, size: 38, color: Theme.of(context).colorScheme.primary),
-                  const SizedBox(height: 12),
-                  const Text('Start a learning session', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 8),
-                  const Text('Create a room for your students. Live calling will be connected in a later integration phase.'),
-                  const SizedBox(height: 16),
-                  FilledButton.icon(
-                    onPressed: () {},
-                    icon: const Icon(Icons.add),
-                    label: const Text('Create classroom'),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 18),
-          const _ClassRow(
-            title: 'Quran Memorization',
-            detail: 'Private learning room · Demo',
-            icon: Icons.menu_book_outlined,
-          ),
-          const SizedBox(height: 10),
-          const _ClassRow(
-            title: 'Spoken English',
-            detail: 'Group learning room · Demo',
-            icon: Icons.translate_rounded,
-          ),
-        ],
-      ),
-    );
-  }
+  State<ClassroomScreen> createState() => _ClassroomScreenState();
 }
-
-class _ClassRow extends StatelessWidget {
-  const _ClassRow({
-    required this.title,
-    required this.detail,
-    required this.icon,
-  });
-
-  final String title;
-  final String detail;
-  final IconData icon;
-
+class _ClassroomScreenState extends State<ClassroomScreen> {
+  final List<String> _classes = ['Quran Memorization', 'Spoken English'];
+  Future<void> _createClass() async {
+    final c = TextEditingController();
+    final name = await showDialog<String>(context: context, builder: (context) => AlertDialog(title: const Text('Create classroom'), content: TextField(controller: c, autofocus: true, decoration: const InputDecoration(labelText: 'Class name')), actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')), FilledButton(onPressed: () => Navigator.pop(context, c.text.trim()), child: const Text('Create'))]));
+    c.dispose(); if (name != null && name.isNotEmpty && mounted) setState(() => _classes.insert(0, name));
+  }
   @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: ListTile(
-        leading: CircleAvatar(child: Icon(icon)),
-        title: Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-        subtitle: Text(detail),
-        trailing: const Icon(Icons.chevron_right_rounded),
-        onTap: () {},
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: const Text('Classroom', style: TextStyle(fontWeight: FontWeight.w800)), actions: [IconButton(tooltip: 'Calendar', onPressed: () => _info('Schedule', 'Your upcoming class schedule will appear here.'), icon: const Icon(Icons.calendar_month_outlined))]), body: ListView(padding: const EdgeInsets.all(20), children: [Text('Learn together, from anywhere.', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)), const SizedBox(height: 8), const Text('Create a learning room or open one of your classes.'), const SizedBox(height: 20), Card(child: Padding(padding: const EdgeInsets.all(20), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Icon(Icons.video_call_rounded, size: 38, color: Theme.of(context).colorScheme.primary), const SizedBox(height: 12), const Text('Start a learning session', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)), const SizedBox(height: 8), const Text('Create a classroom and manage your learning activities.'), const SizedBox(height: 16), FilledButton.icon(onPressed: _createClass, icon: const Icon(Icons.add), label: const Text('Create classroom'))]))), const SizedBox(height: 18), ..._classes.map((name) => Card(child: ListTile(leading: const CircleAvatar(child: Icon(Icons.menu_book_outlined)), title: Text(name, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: const Text('Demo classroom · Tap to open'), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => _ClassDetail(name: name)))))])));
+  void _info(String title, String body) => showDialog<void>(context: context, builder: (context) => AlertDialog(title: Text(title), content: Text(body), actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Close'))]));
 }
+class _ClassDetail extends StatelessWidget { const _ClassDetail({required this.name}); final String name; @override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: Text(name)), body: ListView(padding: const EdgeInsets.all(16), children: [for (final item in [('Lessons', Icons.menu_book_outlined), ('Attendance', Icons.fact_check_outlined), ('Assignments', Icons.assignment_outlined), ('Class members', Icons.people_outline)]) Card(child: ListTile(leading: Icon(item.$2), title: Text(item.$1), trailing: const Icon(Icons.chevron_right), onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => _ClassSection(title: item.$1)))))])); }
+class _ClassSection extends StatelessWidget { const _ClassSection({required this.title}); final String title; @override Widget build(BuildContext context) => Scaffold(appBar: AppBar(title: Text(title)), body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Text('$title will be available when the Classora backend is connected.', textAlign: TextAlign.center)))); }
