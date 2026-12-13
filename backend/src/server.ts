@@ -1,3 +1,4 @@
+import { getPool, isDatabaseConfigured } from './db/pool';
 import Fastify from 'fastify';
 
 const app = Fastify({
@@ -15,6 +16,28 @@ app.get('/health', async () => ({
   service: 'classora-api',
   timestamp: new Date().toISOString(),
 }));
+
+app.get('/ready', async (_request, reply) => {
+  if (!isDatabaseConfigured()) {
+    return reply.code(503).send({
+      status: 'not_ready',
+      database: 'not_configured',
+    });
+  }
+
+  try {
+    await getPool().query('SELECT 1');
+    return {
+      status: 'ready',
+      database: 'connected',
+    };
+  } catch {
+    return reply.code(503).send({
+      status: 'not_ready',
+      database: 'unavailable',
+    });
+  }
+});
 
 const start = async (): Promise<void> => {
   try {

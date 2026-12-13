@@ -1,24 +1,34 @@
 # Classora API
 
-Initial backend foundation using Node.js, TypeScript and Fastify.
+Node.js 22, TypeScript, Fastify and PostgreSQL.
 
-## Routes
+## API routes
 
-- `GET /` — API welcome response
-- `GET /health` — service health check
+- `GET /` — API information
+- `GET /health` — process health
+- `GET /ready` — database readiness
 
-## Run locally
+## Local setup
 
-1. Install Node.js 22 or newer.
-2. Run `npm install`.
-3. Run `npm run dev`.
-4. Open `http://localhost:3000/health`.
+1. Install Node.js 22+ and PostgreSQL 16+.
+2. Copy `.env.example` to `.env`.
+3. Set a private `DATABASE_URL`.
+4. Run `npm install`.
+5. Run `npm run migrate`.
+6. Run `npm run dev`.
 
-## Build
+## Database commands
 
+- `npm run db:check`
+- `npm run migrate`
 - `npm run check`
 - `npm run build`
-- `npm start`
 
-Database, authentication, OTP and messaging will be added in later phases.
-Never commit `.env` files or production secrets.
+Migrations are ordered SQL files in `migrations/` and tracked in
+`schema_migrations`. Each migration runs in a transaction.
+
+Never commit `.env`, database passwords, OTP codes or production secrets.
+
+OTP delivery and verification endpoints, authentication tokens and
+authorization policies are not implemented yet. The schema is groundwork,
+not a production authentication system.
