@@ -36,7 +36,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Quran').last);
     await tester.pumpAndSettle();
-    expect(find.text('Your Quran and Qaida learning resources.'), findsOneWidget);
+    expect(
+      find.text('Your Quran and Qaida learning resources.'),
+      findsOneWidget,
+    );
     expect(find.text('Add'), findsOneWidget);
   });
 

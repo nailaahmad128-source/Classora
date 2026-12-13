@@ -8,37 +8,13 @@ class ClassroomScreen extends StatefulWidget {
 }
 
 class _ClassroomScreenState extends State<ClassroomScreen> {
-  final List<String> _classes = [
-    'Quran Memorization',
-    'Spoken English',
-  ];
+  final List<String> _classes = ['Quran Memorization', 'Spoken English'];
 
   Future<void> _createClass() async {
-    final controller = TextEditingController();
-
     final name = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Create classroom'),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(labelText: 'Class name'),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, controller.text.trim()),
-            child: const Text('Create'),
-          ),
-        ],
-      ),
+      builder: (_) => const _CreateClassroomDialog(),
     );
-
-    controller.dispose();
 
     if (name != null && name.isNotEmpty && mounted) {
       setState(() => _classes.insert(0, name));
@@ -85,15 +61,11 @@ class _ClassroomScreenState extends State<ClassroomScreen> {
         children: [
           Text(
             'Learn together, from anywhere.',
-            style: Theme.of(context)
-                .textTheme
-                .titleLarge
+            style: Theme.of(context).textTheme.titleLarge
                 ?.copyWith(fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 8),
-          const Text(
-            'Create a learning room or open one of your classes.',
-          ),
+          const Text('Create a learning room or open one of your classes.'),
           const SizedBox(height: 20),
           Card(
             child: Padding(
@@ -109,10 +81,7 @@ class _ClassroomScreenState extends State<ClassroomScreen> {
                   const SizedBox(height: 12),
                   const Text(
                     'Start a learning session',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 8),
                   const Text(
@@ -154,6 +123,45 @@ class _ClassroomScreenState extends State<ClassroomScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _CreateClassroomDialog extends StatefulWidget {
+  const _CreateClassroomDialog();
+
+  @override
+  State<_CreateClassroomDialog> createState() => _CreateClassroomDialogState();
+}
+
+class _CreateClassroomDialogState extends State<_CreateClassroomDialog> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Create classroom'),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        decoration: const InputDecoration(labelText: 'Class name'),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(context, _controller.text.trim()),
+          child: const Text('Create'),
+        ),
+      ],
     );
   }
 }
