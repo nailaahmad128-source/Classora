@@ -133,3 +133,21 @@ Submit assignment JSON:
 ```
 
 Apply the database migration with `npm run migrate` after configuring DATABASE_URL.
+
+
+## Chat and Messaging API
+
+All endpoints require a JWT Bearer token.
+
+- `POST /conversations/direct` — create or retrieve a direct conversation. JSON: `{ "userId": "..." }`.
+- `POST /conversations/group` — teacher creates a group for a classroom. JSON: `{ "classroomId": "...", "title": "Class Group" }`.
+- `GET /conversations` — list current user's conversations and unread counts.
+- `GET /conversations/:conversationId/messages?limit=30` — list messages; optional `before` timestamp for older messages.
+- `POST /conversations/:conversationId/messages` — send a message. JSON: `{ "body": "Hello", "messageType": "text" }`.
+- `PATCH /conversations/:conversationId/messages/:messageId` — edit your own text message. JSON: `{ "body": "Updated text" }`.
+- `DELETE /conversations/:conversationId/messages/:messageId` — soft-delete your own message.
+- `POST /conversations/:conversationId/read` — mark conversation as read.
+
+Message types: `text`, `image`, `file`. Image/file URLs are references only; file upload/storage is not implemented yet. These REST endpoints do not provide real-time delivery; WebSocket support is a later phase.
+
+Run `npm run migrate` after configuring DATABASE_URL to apply migration 004.
