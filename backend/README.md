@@ -65,3 +65,33 @@ intentionally disabled when `NODE_ENV=production` until an SMS provider is integ
 
 Set strong, unique `JWT_SECRET` and `OTP_SECRET` values before deployment. Never use
 the development defaults in production.
+
+
+## Classroom API
+
+All classroom endpoints require a valid JWT Bearer token.
+
+- `POST /classrooms` — teacher creates a classroom.
+- `POST /classrooms/join` — student joins using a join code.
+- `GET /classrooms` — list classrooms available to the current user.
+- `GET /classrooms/:classroomId` — classroom details for its teacher or members.
+- `GET /classrooms/:classroomId/members` — list classroom students.
+- `POST /classrooms/:classroomId/members` — teacher adds a student by student ID.
+- `DELETE /classrooms/:classroomId/members/:studentId` — teacher removes a student.
+
+Create classroom JSON:
+```json
+{ "name": "Quran Class", "description": "Hifz class" }
+```
+
+Join classroom JSON:
+```json
+{ "joinCode": "12CHARCODE12" }
+```
+
+Add student JSON:
+```json
+{ "studentId": "student-user-uuid" }
+```
+
+Run database migrations with `npm run migrate` after configuring DATABASE_URL.
