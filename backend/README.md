@@ -151,3 +151,32 @@ All endpoints require a JWT Bearer token.
 Message types: `text`, `image`, `file`. Image/file URLs are references only; file upload/storage is not implemented yet. These REST endpoints do not provide real-time delivery; WebSocket support is a later phase.
 
 Run `npm run migrate` after configuring DATABASE_URL to apply migration 004.
+
+
+## Real-Time Messaging (WebSocket)
+
+Connect to `ws(s)://YOUR_API_HOST/realtime` with an HTTP Authorization header:
+
+`Authorization: Bearer YOUR_JWT_TOKEN`
+
+The authenticated user must be a member of a conversation before sending or receiving its events.
+
+Client events:
+
+- `{"type":"ping"}` — connection heartbeat.
+- `{"type":"message","conversationId":"UUID","body":"Hello","messageType":"text"}` — send and persist a message.
+- `{"type":"typing","conversationId":"UUID"}` — notify other members that typing started.
+- `{"type":"stop_typing","conversationId":"UUID"}` — notify other members that typing stopped.
+- `{"type":"read","conversationId":"UUID"}` — update the current member's read timestamp.
+
+Server events include `connected`, `pong`, `message`, `message_sent`,
+`delivery`, `typing`, `read`, `presence`, and `error`.
+
+Delivery notifications mean at least one other conversation member had an active
+connection when the message was broadcast. This is not a persistent per-device
+delivery receipt. Presence is in-memory and applies to this server instance.
+For multi-instance deployments, use a shared pub/sub service such as Redis.
+Clients should reconnect with exponential backoff and reload messages using
+the REST message history endpoint after reconnecting.
+
+This stage does not implement push notifications, media upload, or end-to-end encryption.

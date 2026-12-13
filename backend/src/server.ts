@@ -1,7 +1,9 @@
 import Fastify from 'fastify';
+import websocket from '@fastify/websocket';
 import classroomRoutes from './classrooms/routes';
 import learningRoutes from './learning/routes';
 import chatRoutes from './chat/routes';
+import realtimeRoutes from './realtime/routes';
 import jwt from '@fastify/jwt';
 import {
   createHmac,
@@ -12,6 +14,8 @@ import { getPool, isDatabaseConfigured } from './db/pool';
 
 const app = Fastify({ logger: true });
 
+app.register(websocket);
+
 app.register(jwt, {
   secret: process.env.JWT_SECRET ?? 'development-only-change-this-secret',
   sign: { expiresIn: '7d' },
@@ -20,6 +24,7 @@ app.register(jwt, {
 app.register(classroomRoutes);
 app.register(learningRoutes);
 app.register(chatRoutes);
+app.register(realtimeRoutes);
 
 app.get('/', async () => ({
   name: 'Classora API',
